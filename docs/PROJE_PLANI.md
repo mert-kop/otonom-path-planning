@@ -141,7 +141,20 @@ git remote -v    # origin → https://github.com/mert-kop/otonom-path-planning.g
 ```
 
 ### 5. Python ortamı
-uv ile kurulacak. Adımlar ortam kurulunca buraya ve README'ye eklenecek.
+### 5. Python ortamı (uv)
+Python'u ayrıca kurmaya gerek yok, uv gerekli sürümü kendisi indirir.
+
+uv kurulu mu kontrol et: `uv --version`. Kurulu değilse kurulum adımları için: https://docs.astral.sh/uv/getting-started/installation/
+
+Repo klasöründe (terminal `...\otonom-path-planning>` ile başlamalı):
+```
+uv sync
+```
+Bu komut `pyproject.toml` ve `uv.lock` dosyalarını okur. Gerekirse Python 3.12'yi indirir, `.venv` klasörünü oluşturur ve Pygame ile Matplotlib'i birebir aynı sürümlerle kurar. Kütüphane listesi değiştikten sonra (`git pull` ile yeni `uv.lock` geldiğinde) tekrar çalıştırılır.
+
+Dosya çalıştırmak için: `uv run grid.py`. `uv run`, dosyayı projenin `.venv` ortamıyla çalıştırır, ortamı elle açmaya gerek kalmaz.
+
+Projeye yeni kütüphane eklemek için `uv add paket_adi` kullanılır. Ardından değişen `pyproject.toml` ve `uv.lock` commit edilir ve ekip arkadaşına haber verilir.
 
 ### 6. Günlük çalışma döngüsü
 ```
