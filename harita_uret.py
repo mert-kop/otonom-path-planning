@@ -80,7 +80,7 @@ kaydet("02_dar_koridor", cells, (1, 1), (9, 28))
 kaydet("03_labirent", labirent(21, seed=3), (1, 1), (19, 19))
 
 # 4) Yoğun engel: hücrelerin %35'i engel (seed = 7)
-kaydet("04_yogun_engel", rastgele(30, 30, 0.35, 7, (0, 0), (29, 29)), (0, 0), (29, 29))
+kaydet("04_yogun_engel", rastgele(30, 30, 0.35, 3, (0, 0), (29, 29)), (0, 0), (29, 29))
 
 # 5) Ulaşılamayan hedef: hedefin etrafındaki 8 hücre engel
 cells = bos(15, 15)
@@ -95,4 +95,4 @@ kaydet("06_baslangic_hedef", bos(10, 10), (5, 5), (5, 5))
 
 # 7) ve 8) Farklı boyutlar: %20 engel (seed = 42)
 kaydet("07_orta_50", rastgele(50, 50, 0.20, 42, (0, 0), (49, 49)), (0, 0), (49, 49))
-kaydet("08_buyuk_100", rastgele(100, 100, 0.20, 42, (0, 0), (99, 99)), (0, 0), (99, 99))
+kaydet("08_buyuk_100", rastgele(100, 100, 0.20, 1, (0, 0), (99, 99)), (0, 0), (99, 99))
