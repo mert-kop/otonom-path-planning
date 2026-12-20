@@ -1,5 +1,8 @@
-# YENİ: 4 komşuluk -> (satır değişimi, sütun değişimi): yukarı, aşağı, sol, sağ
+import math  # YENİ
+
 MOVES_4 = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+MOVES_DIAG = [(-1, -1), (-1, 1), (1, -1), (1, 1)]  # YENİ: sol üst, sağ üst, sol alt, sağ alt
+DIAG_COST = math.sqrt(2)                            # YENİ: çapraz adım maliyeti ≈ 1.414
 
 
 class Grid:
@@ -16,16 +19,24 @@ class Grid:
     def is_free(self, r, c):
         return self.in_bounds(r, c) and self.cells[r][c] == 0
 
-    # YENİ
     def neighbors(self, r, c, mode=4):
-        if mode != 4:
-            raise ValueError("Şimdilik yalnızca mode=4 destekleniyor")
+        if mode not in (4, 8):                       # YENİ
+            raise ValueError("mode 4 veya 8 olmalı")  # YENİ
         result = []
         for dr, dc in MOVES_4:
             r2 = r + dr
             c2 = c + dc
             if self.is_free(r2, c2):
                 result.append((r2, c2, 1))
+        if mode == 8:                                # YENİ (bu bloğun tamamı)
+            for dr, dc in MOVES_DIAG:
+                r2 = r + dr
+                c2 = c + dc
+                # köşe kesme yasak: hedef boş olmalı, çaprazın iki yanındaki düz hücre de
+                if (self.is_free(r2, c2)
+                        and self.is_free(r + dr, c)
+                        and self.is_free(r, c + dc)):
+                    result.append((r2, c2, DIAG_COST))
         return result
 
 
@@ -34,8 +45,7 @@ if __name__ == "__main__":
              [0, 1, 0],
              [0, 0, 0]]
     g = Grid(3, 3, cells, (0, 0), (2, 2))
-    print(g.in_bounds(1, 1))   # True
-    print(g.is_free(1, 1))     # False
-    print(g.is_free(3, 0))     # False
-    print(g.neighbors(0, 0))   # YENİ: sol üst köşe
-    print(g.neighbors(0, 1))   # YENİ: üst kenarın ortası, altında engel var
+    print(g.neighbors(0, 1))           # 4 yön
+    print(g.neighbors(0, 1, mode=8))   # 8 yön: köşe kuralı çaprazları engelliyor
+    bos = Grid(3, 3, [[0, 0, 0], [0, 0, 0], [0, 0, 0]], (0, 0), (2, 2))
+    print(bos.neighbors(1, 1, mode=8))  # boş haritanın ortası: 8 komşu
