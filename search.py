@@ -69,6 +69,11 @@ def dijkstra(grid, mode=4):
     return arama(grid, mode, sifir_sezgi)
 
 
+def astar(grid, heuristic, mode=4):
+    # A*: Dijkstra ile aynı arama; tek fark sezginin 0 değil,
+    # hedefe kalan mesafenin tahmini olması (Manhattan veya Octile)
+    return arama(grid, mode, heuristic)
+
 if __name__ == "__main__":
     import sys
     from map_io import load_map
