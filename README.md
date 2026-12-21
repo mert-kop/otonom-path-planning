@@ -58,8 +58,13 @@ Kendi haritanızı denemek için aynı formatta bir JSON dosyası hazırlayıp y
 | B + sol tık | Başlangıcı taşı |
 | H + sol tık | Hedefi taşı |
 | K | Haritayı açılan dosyanın üzerine kaydet |
+| M | 4 yön ↔ 8 yön |
+| A | A* çalıştır |
+| D | Dijkstra çalıştır |
+| C | Karşılaştırma: iki algoritma birlikte canlandırılır, sonuçlar alt alta yazılır |
+| Boşluk | Animasyonu atla |
+| P | Ekran görüntüsünü `results/` klasörüne PNG olarak kaydet |
 
-<!-- B: algoritma çalıştırma, animasyon ve karşılaştırma ekranı tuşlarını buraya ekle -->
 
 Başlangıç ve hedefin üstüne engel konamaz. Başlangıç ve hedef engelin ya da birbirinin üstüne taşınamaz.
 
