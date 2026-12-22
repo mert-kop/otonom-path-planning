@@ -1,4 +1,9 @@
 # Otonom Path Planning Simülatörü
+![A* ve Dijkstra karşılaştırması](docs/demo.gif)
+
+*Mavi: Dijkstra'nın taradığı hücreler. Turuncu: A\*'ın taradığı hücreler (mavinin üstüne çizilir). Sarı: bulunan en kısa yol.*
+
+**In English:** A grid-based path planning simulator that compares A* and Dijkstra, built with Python and Pygame as a two-person course project. Across 2,000 runs on 100 maps, both algorithms always found the same path cost. On random 100×100 maps, A* expanded about 90% fewer nodes with 4-way movement and about 70% fewer with 8-way movement.
 
 Grid tabanlı bir haritada A* ve Dijkstra algoritmalarıyla yol planlama yapan ve iki algoritmayı karşılaştıran simülatör. Haritalar dosyadan yüklenir ve Pygame arayüzünde düzenlenebilir. Toplu deney betiği sonuçları CSV dosyasına kaydeder.
 
